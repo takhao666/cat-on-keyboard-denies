@@ -3080,7 +3080,8 @@ def main():
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.png")
     data = base64.b64decode(_IMAGE_B64)
-    assert data[:2] == b"\xff\xd8" and len(data) <= 1_048_576, "bad image"
+    assert data[:2] == b"\xff\xd8" and data[-2:] == b"\xff\xd9", "bad JPEG"
+    assert len(data) <= 1_048_576, "image over the 1 MiB gate"
     with open(path, "wb") as fh:
         fh.write(data)
     os.chmod(path, 0o644)
